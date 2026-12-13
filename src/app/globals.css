@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #fbfaf8;
+  --color-paper-2: #f3f1ed;
+  --color-ink: #17171a;
+  --color-ink-2: #3a3a40;
+  --color-muted: #6b6b73;
+  --color-line: #e6e3de;
+  --color-accent: #b9441f;
+  --color-accent-soft: #f6e7e1;
+  --color-ok: #1f8a4c;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
+}
+@utility eyebrow {
+  @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+}
+@utility display {
+  @apply font-serif font-normal tracking-[-0.01em] text-ink;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-ink text-paper hover:bg-ink-2;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:border-ink/30;
+}
+@utility btn-ghost {
+  @apply btn px-3 text-ink-2 hover:bg-paper-2;
+}
+@utility link-underline {
+  @apply underline decoration-line decoration-1 underline-offset-4 transition-colors hover:decoration-ink;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-line bg-white px-2.5 py-0.5 text-xs text-ink-2;
+}
+@utility field-label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility field-hint {
+  @apply mt-1 text-xs text-muted;
+}
+@utility input {
+  @apply block w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-ink/40 focus:ring-4 focus:ring-ink/5;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-white;
+}
+
+.prose-body p + p {
+  margin-top: 1rem;
+}
